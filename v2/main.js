@@ -63,6 +63,11 @@
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) physics(); }, { threshold: .15 }); io.observe(box);
   on(one('[data-shake]'), 'click', () => toss());
   setup(); const po = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { printer.classList.add('on'); po.disconnect(); } }, { threshold: .3 }); po.observe(printer);
+  /* proof screenshots open on top of the page; without this script they open as a normal link */
+  all('[data-proof]').forEach((a) => on(a, 'click', (e) => { if (!window.HTMLDialogElement || e.ctrlKey || e.metaKey) return; e.preventDefault();
+    const d = document.createElement('dialog'), h = document.createElement('div'), t = document.createElement('p'), b = document.createElement('button'), w = document.createElement('div'), i = new Image(1156, +a.dataset.h);
+    h.className = 'ph'; w.className = 'pi'; b.className = 'btn'; b.type = 'button'; b.textContent = 'Close'; t.textContent = i.alt = a.dataset.proof; d.setAttribute('aria-label', a.dataset.proof); i.src = a.href;
+    h.append(t, b); w.append(i); d.append(h, w); el.append(d); on(b, 'click', () => d.close()); on(d, 'click', (x) => { if (x.target === d) d.close(); }); on(d, 'close', () => { d.remove(); a.focus({ preventScroll: true }); }); d.showModal(); const end = () => { w.scrollLeft = w.scrollWidth; }; end(); on(i, 'load', end); }));
   /* copy the email address */
   const copy = one('[data-copy]');
   if (copy) { const label = copy.textContent; let wait;
